@@ -1,0 +1,122 @@
+{
+    "model_version": "v1",
+    "configuration_id": "config_01",
+    "model": "MLP",
+    "input_size": 67,
+    "hidden_layers": [
+        128,
+        64,
+        32
+    ],
+    "activation": "ReLU",
+    "output_size": 1,
+    "seed": 100,
+    "model_features": [
+        "capacity",
+        "bedrooms",
+        "bathrooms",
+        "amenity_count",
+        "rate_eur",
+        "days_from_snapshot_to_rental_night",
+        "country_greece",
+        "country_new zealand",
+        "country_united kingdom",
+        "country_unknown",
+        "country_usa",
+        "area_A008",
+        "area_A011",
+        "area_A012",
+        "area_A014",
+        "area_A019",
+        "area_A021",
+        "area_A029",
+        "area_A037",
+        "area_A043",
+        "area_A047",
+        "area_A053",
+        "area_A057",
+        "area_A061",
+        "area_A072",
+        "area_A090",
+        "area_A101",
+        "area_rare_area",
+        "area_unknown",
+        "property_type_apartment",
+        "property_type_house",
+        "property_type_other",
+        "property_type_unknown",
+        "day_of_week_of_rental_night_0",
+        "day_of_week_of_rental_night_1",
+        "day_of_week_of_rental_night_2",
+        "day_of_week_of_rental_night_3",
+        "day_of_week_of_rental_night_4",
+        "day_of_week_of_rental_night_5",
+        "day_of_week_of_rental_night_6",
+        "month_of_rental_night_1",
+        "month_of_rental_night_2",
+        "month_of_rental_night_3",
+        "month_of_rental_night_4",
+        "month_of_rental_night_5",
+        "month_of_rental_night_6",
+        "month_of_rental_night_7",
+        "month_of_rental_night_8",
+        "month_of_rental_night_9",
+        "month_of_rental_night_10",
+        "month_of_rental_night_11",
+        "month_of_rental_night_12",
+        "day_of_week_of_snapshot_0",
+        "day_of_week_of_snapshot_1",
+        "day_of_week_of_snapshot_2",
+        "day_of_week_of_snapshot_3",
+        "day_of_week_of_snapshot_4",
+        "day_of_week_of_snapshot_5",
+        "day_of_week_of_snapshot_6",
+        "has_kitchen",
+        "has_parking",
+        "has_air_conditioning",
+        "has_heating",
+        "has_washing_machine",
+        "has_pool",
+        "has_hot_tub",
+        "rental_night_is_weekend"
+    ],
+    "target_column": "booked_within_7_days",
+    "source_checkpoint": {
+        "path": "results/training/seed_100/best.pt",
+        "sha256": "1c056b0cd04110cad0d48312be9987503e9406f66b7318ddab8947aa5355812d"
+    },
+    "source_config": {
+        "path": "results/training/seed_100/config.json",
+        "sha256": "d706f746e120bab28dec2c5a6f1b83d521191d1ba72f2a9ee77d9ba3ddb4bd38"
+    },
+    "data_references": {
+        "train": {
+            "path": "data/preprocessed/train.parquet",
+            "sha256": "655caa4a24c38a61d62411ac19e0f2de77813bcda226c9d39b894bddbb92f71f",
+            "num_records": 541741
+        },
+        "validation": {
+            "path": "data/preprocessed/validation.parquet",
+            "sha256": "ab458aababace77f0825ec25a7cfff88b8d27a85eca50ae4e5bb56f0a3031a74",
+            "num_records": 134122
+        },
+        "preprocessing_config": {
+            "path": "data/preprocessed/preprocessing_config.json",
+            "sha256": "6955474e8af41b05810ccfefb1c2881ecfea032639e0588e6fc8f7ccecd4c36a"
+        },
+        "tuning_summary": {
+            "path": "results/tuning/tuning_summary.csv",
+            "sha256": "51727307bf8579a81337afb5cc97ae86a7a0a0de06d7aac5482834806022023e"
+        }
+    },
+    "deployment_artifacts": {
+        "model": {
+            "path": "models/v1/model.pt",
+            "sha256": "67c432896f39de756857230068c6fd936115213efc707d447e2c0418c5dbf71a"
+        },
+        "preprocessing": {
+            "path": "models/v1/preprocessing_config.json",
+            "sha256": "6955474e8af41b05810ccfefb1c2881ecfea032639e0588e6fc8f7ccecd4c36a"
+        }
+    }
+}

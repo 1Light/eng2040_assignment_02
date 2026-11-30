@@ -1,0 +1,33 @@
+{
+    "splitting_strategy": "temporal",
+    "intended_split_proportions": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+    },
+    "separation_days": 7,
+    "splits": {
+        "train": {
+            "first_snapshot_date": "2026-08-15",
+            "last_snapshot_date": "2026-09-29"
+        },
+        "validation": {
+            "first_snapshot_date": "2026-10-07",
+            "last_snapshot_date": "2026-10-16"
+        },
+        "test": {
+            "first_snapshot_date": "2026-10-24",
+            "last_snapshot_date": "2026-11-01"
+        }
+    },
+    "excluded_intervals": {
+        "train_validation": {
+            "first_excluded_calendar_date": "2026-09-30",
+            "last_excluded_calendar_date": "2026-10-06"
+        },
+        "validation_test": {
+            "first_excluded_calendar_date": "2026-10-17",
+            "last_excluded_calendar_date": "2026-10-23"
+        }
+    }
+}

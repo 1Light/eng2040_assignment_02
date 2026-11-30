@@ -1,0 +1,14 @@
+{
+    "configuration_id": "config_05",
+    "seed": 43,
+    "best_epoch": 1,
+    "total_epochs": 11,
+    "stopping_reason": "early_stopping",
+    "training_duration_seconds": 42.600812857213896,
+    "best_validation_metrics": {
+        "log_loss": 0.17585232360209757,
+        "brier_score": 0.0441327765583992,
+        "roc_auc": 0.7634314851817914,
+        "average_precision": 0.17851071257442414
+    }
+}

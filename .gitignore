@@ -1,0 +1,44 @@
+# Python virtual environments
+env/
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# macOS files
+.DS_Store
+
+# IDE settings
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env
+
+# Datasets
+data/raw/
+data/cleaned/
+data/labeled/
+data/features/
+data/splits/*.parquet
+data/preprocessed/*.parquet
+
+# Hyperparameter tuning checkpoints
+results/tuning/**/*.pt
+
+# Final training resumption checkpoints
+results/training/**/latest.pt
+
+# Generated prediction datasets
+results/evaluation/*.parquet
+results/monitoring/predictions/
+results/monitoring/evaluated_predictions/
+
+# API request logs
+logs/*.jsonl

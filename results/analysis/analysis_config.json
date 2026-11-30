@@ -1,0 +1,344 @@
+{
+    "inputs": {
+        "datasets": {
+            "train": {
+                "path": "data/splits/train.parquet",
+                "sha256": "dcbc06572197e97c140953e77162daf26329564e0d811956d1c6ccd02b417ed0",
+                "num_records": 541741
+            },
+            "validation": {
+                "path": "data/splits/validation.parquet",
+                "sha256": "f4ee8b36976c3438719959f44060b85bea33cffbcc44565dcd1cc4a114e9a492",
+                "num_records": 134122
+            },
+            "test": {
+                "path": "data/splits/test.parquet",
+                "sha256": "22f5a7ee048d335ac800cc6c560b17d87f33e53622df19bfe535ee81f18f53ab",
+                "num_records": 111483
+            }
+        },
+        "evaluation_artifacts": {
+            "evaluation_config": {
+                "path": "results/evaluation/evaluation_config.json",
+                "sha256": "31d93eff2b5bf2607305d0ba6a85a22fc7eeb20b0ddd88fdf30820a572d818a1"
+            },
+            "test_predictions": {
+                "path": "results/evaluation/test_predictions.parquet",
+                "sha256": "bb5ee9d81c22887b6000bd1c2ac83ca69b1ceba86ba7ce9724d94b84453d826c",
+                "num_records": 111483
+            }
+        },
+        "tuning_summary": {
+            "path": "results/tuning/tuning_summary.csv",
+            "sha256": "51727307bf8579a81337afb5cc97ae86a7a0a0de06d7aac5482834806022023e"
+        },
+        "training_histories": [
+            {
+                "stage": "tuning",
+                "configuration_id": "config_01",
+                "seed": 42,
+                "path": "results/tuning/config_01/seed_42/history.csv",
+                "sha256": "5a51ac53fb18c612503e64313258675d40c8b148ce03a44aa3f5b9d9ce6155ca"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_01",
+                "seed": 43,
+                "path": "results/tuning/config_01/seed_43/history.csv",
+                "sha256": "69c7288b695036d4fffecf896db3343a24f547a93d5445831d75a7a6341fae6c"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_02",
+                "seed": 42,
+                "path": "results/tuning/config_02/seed_42/history.csv",
+                "sha256": "5165f5703d29422f7bda0dc285abca3cfb2bca0edab9f6e7f8ad1592defbc2f0"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_02",
+                "seed": 43,
+                "path": "results/tuning/config_02/seed_43/history.csv",
+                "sha256": "15968ce66e1822fc59c92d3c67efa5bab243b2ecdced3e235a2d8694d72ff5ef"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_03",
+                "seed": 42,
+                "path": "results/tuning/config_03/seed_42/history.csv",
+                "sha256": "721f0a8a865bae76f6339c2b8d9c5a290250d723e4ea8a36120615d0b8a92264"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_03",
+                "seed": 43,
+                "path": "results/tuning/config_03/seed_43/history.csv",
+                "sha256": "78076d0aeca642f17b6837521afe330ce4303738d0b7a242017c34d9903027d5"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_04",
+                "seed": 42,
+                "path": "results/tuning/config_04/seed_42/history.csv",
+                "sha256": "75d9ea1719504a1675c1db2f82c84abc2e6e05f15e887c0a2370ad1274131f5c"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_04",
+                "seed": 43,
+                "path": "results/tuning/config_04/seed_43/history.csv",
+                "sha256": "5086a8bb163a2c714d17542b11e0af6595221488f44166ca42515114e4d9cddd"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_05",
+                "seed": 42,
+                "path": "results/tuning/config_05/seed_42/history.csv",
+                "sha256": "097bb501efbb7cfff5fea61ad94d7ab2caa4bbd53180b7c4df44091b8268fc9a"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_05",
+                "seed": 43,
+                "path": "results/tuning/config_05/seed_43/history.csv",
+                "sha256": "9d0146970afed45ff0e514b99e5b637e5c0bbf422136d8c7cb94bfba8e99c622"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_06",
+                "seed": 42,
+                "path": "results/tuning/config_06/seed_42/history.csv",
+                "sha256": "6577b0b2b59960155c9ffb693a0e7c737d59506356d661f3e691e9882408a42f"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_06",
+                "seed": 43,
+                "path": "results/tuning/config_06/seed_43/history.csv",
+                "sha256": "b0ed0a9873c763069b03d8345a8fb8fc9d6de52f057c34c2a732ac5281c072e7"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_07",
+                "seed": 42,
+                "path": "results/tuning/config_07/seed_42/history.csv",
+                "sha256": "fd7952a4137a1a7fdd65e67662cb4e974c5767215f3f21597976aa83fdca84ed"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_07",
+                "seed": 43,
+                "path": "results/tuning/config_07/seed_43/history.csv",
+                "sha256": "cb9fb6b74fa7b79a67a726dbf5d0b3e3085406b2a5a65d6696ebf91af4bae37f"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_08",
+                "seed": 42,
+                "path": "results/tuning/config_08/seed_42/history.csv",
+                "sha256": "17361cc8f8315ddb26f2d7328e0d25486f1fec12c4638dc1db29651eddf69fd1"
+            },
+            {
+                "stage": "tuning",
+                "configuration_id": "config_08",
+                "seed": 43,
+                "path": "results/tuning/config_08/seed_43/history.csv",
+                "sha256": "23b9fc43a890e8980e4fd4b2970f99a1a46863fc4265c2cc3a854258edb6886a"
+            },
+            {
+                "stage": "final_training",
+                "seed": 100,
+                "path": "results/training/seed_100/history.csv",
+                "sha256": "072966b64de271e00f9b536911737392a1a13c9d46939d14ecc7cde33f83618a"
+            },
+            {
+                "stage": "final_training",
+                "seed": 101,
+                "path": "results/training/seed_101/history.csv",
+                "sha256": "3ce199c91692fc638816b4e7b1c711a8a2cf6056dc42550d72cd04e9b1f10453"
+            },
+            {
+                "stage": "final_training",
+                "seed": 102,
+                "path": "results/training/seed_102/history.csv",
+                "sha256": "1f9b7467a7de391144aa566229e35994133336ffd766550fbf246a3077f3bb95"
+            }
+        ]
+    },
+    "settings": {
+        "learning_curves": {
+            "tuning_configurations": [
+                {
+                    "configuration_id": "config_01",
+                    "hidden_layers": "[128, 64, 32]",
+                    "learning_rate": 0.001,
+                    "weight_decay": 0.0001
+                },
+                {
+                    "configuration_id": "config_02",
+                    "hidden_layers": "[128, 64, 32]",
+                    "learning_rate": 0.001,
+                    "weight_decay": 0.001
+                },
+                {
+                    "configuration_id": "config_03",
+                    "hidden_layers": "[128, 64, 32]",
+                    "learning_rate": 0.0003,
+                    "weight_decay": 0.0001
+                },
+                {
+                    "configuration_id": "config_04",
+                    "hidden_layers": "[128, 64, 32]",
+                    "learning_rate": 0.0003,
+                    "weight_decay": 0.001
+                },
+                {
+                    "configuration_id": "config_05",
+                    "hidden_layers": "[64, 32]",
+                    "learning_rate": 0.001,
+                    "weight_decay": 0.0001
+                },
+                {
+                    "configuration_id": "config_06",
+                    "hidden_layers": "[64, 32]",
+                    "learning_rate": 0.001,
+                    "weight_decay": 0.001
+                },
+                {
+                    "configuration_id": "config_07",
+                    "hidden_layers": "[64, 32]",
+                    "learning_rate": 0.0003,
+                    "weight_decay": 0.0001
+                },
+                {
+                    "configuration_id": "config_08",
+                    "hidden_layers": "[64, 32]",
+                    "learning_rate": 0.0003,
+                    "weight_decay": 0.001
+                }
+            ],
+            "tuning_seeds": [
+                42,
+                43
+            ],
+            "final_training_seeds": [
+                100,
+                101,
+                102
+            ],
+            "metric": "log_loss",
+            "mark_best_validation_epoch": true
+        },
+        "calibration": {
+            "predictors": [
+                "constant_probability",
+                "logistic_probability",
+                "mlp_seed_100_probability",
+                "mlp_seed_101_probability",
+                "mlp_seed_102_probability"
+            ],
+            "binning_strategy": "quantile",
+            "num_buckets": 10,
+            "duplicate_quantile_boundaries": "drop",
+            "constant_predictions": "single_bucket"
+        },
+        "subgroup": {
+            "predictors": [
+                "constant_probability",
+                "logistic_probability",
+                "mlp_seed_100_probability"
+            ],
+            "dimensions": {
+                "listing_country": {
+                    "title": "Listing Country",
+                    "order": [
+                        "greece",
+                        "new zealand",
+                        "united kingdom",
+                        "unknown",
+                        "usa"
+                    ]
+                },
+                "property_type": {
+                    "title": "Property Type",
+                    "order": [
+                        "apartment",
+                        "house",
+                        "other",
+                        "unknown"
+                    ]
+                },
+                "advertised_nightly_price_eur": {
+                    "title": "Advertised Nightly Price (EUR)",
+                    "order": [
+                        "\u2264 \u20ac75.00",
+                        "\u20ac75.00\u2013\u20ac100.00",
+                        "\u20ac100.00\u2013\u20ac143.19",
+                        "> \u20ac143.19"
+                    ]
+                },
+                "days_from_snapshot_to_rental_night": {
+                    "title": "Days from Snapshot to Rental Night",
+                    "order": [
+                        "1\u20137 days",
+                        "8\u201314 days",
+                        "15\u201330 days",
+                        "31\u201360 days",
+                        "61+ days"
+                    ]
+                },
+                "day_of_week_of_rental_night": {
+                    "title": "Day of Week of Rental Night",
+                    "order": [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                        "Sunday"
+                    ]
+                }
+            },
+            "advertised_nightly_price_quartiles_eur": {
+                "25th_percentile": 75.0,
+                "50th_percentile": 100.0,
+                "75th_percentile": 143.19308947821835
+            },
+            "days_from_snapshot_to_rental_night_groups": [
+                "1\u20137 days",
+                "8\u201314 days",
+                "15\u201330 days",
+                "31\u201360 days",
+                "61+ days"
+            ],
+            "price_interval_convention": "right_closed",
+            "days_interval_convention": "right_closed",
+            "display_subgroup_sample_sizes": true,
+            "plot_predictor": "mlp_seed_100_probability",
+            "plot_metrics": [
+                "actual_booking_rate",
+                "mean_predicted_probability"
+            ],
+            "plot_unit": "percentage",
+            "undefined_metrics": "missing_values"
+        }
+    },
+    "environment": {
+        "platform": "Linux-6.12.115-ql-generic-14-24-x86_64-with-glibc2.39",
+        "processor": "x86_64",
+        "python_version": "3.11.18",
+        "pytorch_version": "2.11.0+cu128",
+        "numpy_version": "2.4.6",
+        "pandas_version": "3.1.1",
+        "scikit_learn_version": "1.9.1",
+        "device": "cpu",
+        "gpu": null,
+        "cuda_version": "12.8",
+        "cudnn_version": 91900,
+        "deterministic_algorithms": false,
+        "cublas_workspace_config": ":4096:8",
+        "matplotlib": "3.11.2"
+    },
+    "timestamp": "2026-11-30T14:25:41.139654+00:00"
+}

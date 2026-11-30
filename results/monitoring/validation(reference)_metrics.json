@@ -1,0 +1,11 @@
+{
+    "model_version": "v1",
+    "reference_dataset": "validation",
+    "first_snapshot_date": "2026-10-07",
+    "last_snapshot_date": "2026-10-16",
+    "snapshot_record_count": 134122,
+    "log_loss": 0.17306752502918243,
+    "brier_score": 0.04323850944638252,
+    "roc_auc": 0.7634353073781953,
+    "average_precision": 0.17310398529568838
+}

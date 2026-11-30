@@ -1,0 +1,12 @@
+{
+    "model": "LogisticRegression",
+    "num_iterations": 93,
+    "converged": true,
+    "training_duration_seconds": 7.895255651965272,
+    "validation_metrics": {
+        "log_loss": 0.17860907316207886,
+        "brier_score": 0.04444565251469612,
+        "roc_auc": 0.7424523869995752,
+        "average_precision": 0.11781899871415524
+    }
+}
