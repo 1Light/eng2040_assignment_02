@@ -22,7 +22,7 @@ The main functionalities are:
 | `data/` | Raw datasets, historical exchange rates and datasets generated during data preparation. |
 | `docs/` | Definitions of the terminology used throughout the project. |
 | `notebook/` | Exploratory data analysis, methodological decisions, experimental findings and system design. |
-| `scripts/` | Data preparation, model training, evaluation, deployment and monitoring pipeline execution. |
+| `scripts/` | Data preparation, model training, evaluation, deployment, API request reproduction and monitoring pipeline execution. |
 | `inference/` | API implementation, booking probability prediction, price recommendation, risk assessment and request logging. |
 | `monitoring/` | Daily data validation, prediction generation, delayed evaluation, performance monitoring and execution tracking. |
 | `models/` | Versioned deployment artifacts, including model weights and fitted preprocessing configurations. |
@@ -473,7 +473,7 @@ The example requests use historical dates because the supplied datasets contain 
 
 Unsuccessful business requests return a structured error response containing a unique request ID, an error code and an explanatory message.
 
-## 9. API Request Logging
+## 9. API Request Logging and Reproduction
 
 Business API requests are recorded in:
 
@@ -498,6 +498,28 @@ The recorded information includes, where applicable:
 Log entries are appended without overwriting previous records. This information supports the investigation and reproduction of individual predictions and price recommendations.
 
 The request log is excluded from Git version control.
+
+### 9.1 Reproduce a Previous API Request
+
+Previously successful or partially successful inference requests can be reproduced using their unique request identifiers.
+
+```bash
+python scripts/reproduce_request.py --request-id <request_id>
+```
+
+The script retrieves the original request from `logs/requests.jsonl`, verifies the model weights and preprocessing artifact hashes, and reconstructs the original inference inputs using the recorded feature values and candidate prices.
+
+All three inference endpoints are supported:
+
+- Booking probability prediction.
+- Price recommendation.
+- Risk assessment.
+
+The reproduced predictions, candidate evaluations, risk rankings and price recommendations are compared against the recorded results, where applicable. Numerical comparisons use absolute and relative tolerances of `1e-6`.
+
+The script requires the original request log and corresponding deployment artifacts. It does not require a running API server or access to the original datasets.
+
+Reproduction results are displayed in the terminal without modifying existing logs or generating additional files.
 
 ## 10. Monitoring Pipeline
 
@@ -619,6 +641,7 @@ Reproducibility is supported throughout the project through:
 - Versioned deployment artifacts.
 - SHA-256 hashes of relevant datasets, configurations, source files and model artifacts.
 - API request logs and append-only monitoring execution history.
+- A standalone request reproduction script that verifies recorded inference and optimization results independently of the current datasets.
 
 Large datasets, temporary training checkpoints, generated prediction datasets and API request logs are excluded from Git version control.
 
