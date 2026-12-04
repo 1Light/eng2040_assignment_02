@@ -25,7 +25,7 @@ The main functionalities are:
 | `scripts/` | Data preparation, model training, evaluation, deployment, API request reproduction and monitoring pipeline execution. |
 | `inference/` | API implementation, booking probability prediction, price recommendation, risk assessment and request logging. |
 | `monitoring/` | Daily data validation, prediction generation, delayed evaluation, performance monitoring and execution tracking. |
-| `models/` | Versioned deployment artifacts, including model weights and fitted preprocessing configurations. |
+| `models/` | Versioned deployment artifacts, including model weights, architecture configuration, fitted preprocessing configuration, model signature and software environment metadata. |
 | `results/` | Training, tuning, evaluation, analysis and monitoring results. |
 | `tests/` | Tests for model inference, API behavior, pricing, risk assessment, logging and monitoring. |
 | `logs/` | API request logs generated during service operation. |
@@ -61,7 +61,7 @@ The data preparation pipeline preserves the original datasets and saves processe
 
 ## 4. Environment Setup
 
-The project was developed using Python 3.11.18.
+The project requires Python 3.11. The recorded deployment environment uses Python 3.11.15.
 
 All commands in this README should be executed from the root directory of the repository.
 
@@ -299,14 +299,16 @@ The model has the following architecture:
 
 ReLU activation functions are applied after each hidden layer. The output logit is converted into a booking probability using the sigmoid function.
 
-The deployed model and its corresponding preprocessing configuration are stored in a versioned directory:
+The deployment artifacts are stored in a versioned directory:
 
 ```
 models/
 └── v1/
     ├── model.pt
     ├── preprocessing_config.json
-    └── config.json
+    ├── config.json
+    ├── signature.json
+    └── environment.json
 ```
 
 | Artifact | Description |
@@ -314,14 +316,18 @@ models/
 | `model.pt` | Trained model weights required for inference. |
 | `preprocessing_config.json` | Fitted preprocessing parameters and exact model input feature order. |
 | `config.json` | Model architecture, version, training references and artifact hashes. |
+| `signature.json` | Expected model input features, data types, input and output shapes, and output interpretation. |
+| `environment.json` | Python version, operating system and software dependency versions recorded during deployment metadata generation. |
 
-To recreate the deployment artifacts from the selected training checkpoint, run:
+To create the deployment artifacts from the selected training checkpoint, run:
 
 ```bash
 python scripts/deploy_model.py
 ```
 
-The deployment script creates `models/v1/` and does not overwrite an existing deployment directory. Preserve the existing deployment artifacts before attempting to recreate them.
+The deployment script creates `models/v1/` and generates all five deployment artifacts. It does not overwrite an existing deployment directory.
+
+Preserve the existing deployment artifacts before attempting to recreate them, as historical request reproduction depends on their recorded hashes.
 
 If the deployment artifacts are already available, this step can be skipped.
 
@@ -599,7 +605,7 @@ Running the monitoring pipeline again replaces previously generated monitoring o
 
 ## 11. Testing
 
-The project contains 51 defined tests covering model inference, API behavior, pricing, risk assessment, logging and monitoring.
+The project contains 53 defined tests covering model inference, API behavior, pricing, risk assessment, logging and monitoring.
 
 Before running the tests, ensure that the required datasets, trained model artifacts and evaluation outputs have been generated.
 
@@ -616,13 +622,13 @@ python -m tests.test_monitoring_pipeline
 
 | Test script | Number of tests | Coverage |
 |---|---:|---|
-| `test_model_and_preprocessing.py` | 8 | Model loading, artifact integrity, preprocessing consistency and prediction consistency. |
+| `test_model_and_preprocessing.py` | 10 | Model loading, model signature, software environment metadata, artifact integrity, preprocessing consistency and prediction consistency. |
 | `test_successful_requests.py` | 6 | Successful API requests, health checks and readiness checks. |
 | `test_unsuccessful_requests.py` | 11 | Invalid requests, unavailable data, internal errors and service readiness failures. |
 | `test_pricing_and_risk_assessment.py` | 11 | Historical pricing selection, candidate generation, expected revenue, rental night eligibility and risk ranking. |
 | `test_logging_and_reproducibility.py` | 10 | Request logging, artifact references and reproduction of predictions and recommendations. |
 | `test_monitoring_pipeline.py` | 5 | Data validation, delayed evaluation, metric calculation, deterioration detection and pipeline reproducibility. |
-| **Total** | **51** | |
+| **Total** | **53** | |
 
 Each test script reports the number of passed and failed tests and returns a non-zero exit code if any test fails.
 
@@ -638,7 +644,7 @@ Reproducibility is supported throughout the project through:
 - Saved preprocessing parameters and exact model feature order.
 - Recorded experiment configurations, training histories and evaluation metrics.
 - Model checkpoints and automatic training resumption.
-- Versioned deployment artifacts.
+- Versioned deployment artifacts with explicit model signatures and software environment metadata.
 - SHA-256 hashes of relevant datasets, configurations, source files and model artifacts.
 - API request logs and append-only monitoring execution history.
 - A standalone request reproduction script that verifies recorded inference and optimization results independently of the current datasets.
