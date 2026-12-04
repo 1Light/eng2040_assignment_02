@@ -21,6 +21,9 @@ TEST_DATA_PATH = "data/splits/test.parquet"
 PREPROCESSED_TEST_PATH = "data/preprocessed/test.parquet"
 TEST_PREDICTIONS_PATH = "results/evaluation/test_predictions.parquet"
 
+SIGNATURE_PATH = CONFIG_PATH.parent / "signature.json"
+ENVIRONMENT_PATH = CONFIG_PATH.parent / "environment.json"
+
 SAMPLE_SIZE = 100
 RANDOM_SEED = 42
 TOLERANCE = 1e-6
@@ -76,6 +79,99 @@ def test_model_configuration_loading():
     assert config["hidden_layers"] == [128, 64, 32], (
         "Incorrect model architecture."
     )
+
+
+def test_model_signature():
+    # Verify that the model signature matches the deployed model
+    # and fitted preprocessing configurations.
+    with SIGNATURE_PATH.open("r") as file:
+        signature = json.load(file)
+
+    with CONFIG_PATH.open("r") as file:
+        config = json.load(file)
+
+    with PREPROCESSING_PATH.open("r") as file:
+        preprocessing_config = json.load(file)
+
+    assert signature["model_version"] == config["model_version"], (
+        "Incorrect model version in the signature."
+    )
+
+    assert (
+        signature["input"]["features"]
+        == config["model_features"]
+        == preprocessing_config["model_features"]
+    ), "Model signature feature names or order do not match."
+
+    assert signature["input"]["dtype"] == "float32", (
+        "Incorrect input data type."
+    )
+
+    assert signature["input"]["shape"] == [None, config["input_size"]], (
+        "Incorrect input shape."
+    )
+
+    assert signature["output"]["dtype"] == "float32", (
+        "Incorrect output data type."
+    )
+
+    assert signature["output"]["shape"] == [None, config["output_size"]], (
+        "Incorrect output shape."
+    )
+
+    assert signature["output"]["description"] == "Booking logit", (
+        "Incorrect output description."
+    )
+
+    assert signature["output"]["transformation"] == "sigmoid", (
+        "Incorrect output transformation."
+    )
+
+    assert signature["output"]["prediction"] == config["target_column"], (
+        "Incorrect prediction target."
+    )
+
+
+def test_software_environment():
+    # Verify that the deployment environment metadata contains
+    # the required software and platform information.
+    with ENVIRONMENT_PATH.open("r") as file:
+        environment = json.load(file)
+
+    required_fields = [
+        "python_version",
+        "operating_system",
+        "operating_system_version",
+        "machine_architecture",
+        "python_implementation",
+        "inference_device",
+        "dependencies"
+    ]
+
+    assert all(
+        field in environment and environment[field]
+        for field in required_fields
+    ), "Required environment metadata is missing."
+
+    assert environment["inference_device"] == "cpu", (
+        "Incorrect inference device."
+    )
+
+    required_dependencies = [
+        "torch",
+        "numpy",
+        "pandas",
+        "pyarrow",
+        "fastapi",
+        "pydantic",
+        "uvicorn"
+    ]
+
+    assert all(
+        isinstance(environment["dependencies"].get(package), str)
+        and environment["dependencies"][package].strip()
+        for package in required_dependencies
+    ), "Required dependency versions are missing."
 
 
 def test_artifact_integrity():
@@ -212,7 +308,7 @@ def main():
         sample_indices, "mlp_seed_100_probability"
     ].to_numpy()
 
-    # Define the eight approved tests using their expected-result descriptions.
+    # Define the ten tests using their expected-result descriptions.
     tests = [
         (
             "The deployed model weights in models/v1/model.pt are loaded successfully.",
@@ -227,6 +323,16 @@ def main():
         (
             "The deployment configuration in models/v1/config.json is loaded successfully.",
             test_model_configuration_loading,
+            ()
+        ),
+        (
+            "The model signature matches the deployed model and fitted preprocessing configurations.",
+            test_model_signature,
+            ()
+        ),
+        (
+            "The software environment metadata contains the required platform information and dependency versions.",
+            test_software_environment,
             ()
         ),
         (
