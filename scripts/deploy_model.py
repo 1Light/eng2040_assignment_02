@@ -1,6 +1,8 @@
 import json
 import shutil
+import platform
 from pathlib import Path
+from importlib.metadata import version
 
 import torch
 
@@ -19,6 +21,8 @@ DEPLOYMENT_DIR = Path("models") / MODEL_VERSION
 MODEL_PATH = DEPLOYMENT_DIR / "model.pt"
 PREPROCESSING_PATH = DEPLOYMENT_DIR / "preprocessing_config.json"
 CONFIG_PATH = DEPLOYMENT_DIR / "config.json"
+SIGNATURE_PATH = DEPLOYMENT_DIR / "signature.json"
+ENVIRONMENT_PATH = DEPLOYMENT_DIR / "environment.json"
 
 
 def main():
@@ -95,7 +99,52 @@ def main():
     with CONFIG_PATH.open("w") as file:
         json.dump(deployment_config, file, indent=4)
 
-    # 8. Print the deployment summary.
+    # 8. Create and save the model signature.
+    signature = {
+        "model_version": MODEL_VERSION,
+        "input": {
+            "features": model_features,
+            "dtype": "float32",
+            "shape": [None, deployment_config["input_size"]]
+        },
+        "output": {
+            "dtype": "float32",
+            "shape": [None, deployment_config["output_size"]],
+            "description": "Booking logit",
+            "transformation": "sigmoid",
+            "prediction": deployment_config["target_column"]
+        }
+    }
+
+    with SIGNATURE_PATH.open("w") as file:
+        json.dump(signature, file, indent=4)
+
+    # 9. Record and save the software environment metadata.
+    environment = {
+        "python_version": platform.python_version(),
+        "operating_system": platform.system(),
+        "operating_system_version": platform.release(),
+        "machine_architecture": platform.machine(),
+        "python_implementation": platform.python_implementation(),
+        "inference_device": "cpu",
+        "dependencies": {
+            package: version(package)
+            for package in [
+                "torch",
+                "numpy",
+                "pandas",
+                "pyarrow",
+                "fastapi",
+                "pydantic",
+                "uvicorn"
+            ]
+        }
+    }
+
+    with ENVIRONMENT_PATH.open("w") as file:
+        json.dump(environment, file, indent=4)
+
+    # 10. Print the deployment summary.
     print("\nModel Deployment Summary")
     print("-" * 50)
     print(f"Model version: {MODEL_VERSION}")
@@ -110,6 +159,8 @@ def main():
     print(f"Model weights: {MODEL_PATH}")
     print(f"Preprocessing configuration: {PREPROCESSING_PATH}")
     print(f"Deployment configuration: {CONFIG_PATH}")
+    print(f"Model signature: {SIGNATURE_PATH}")
+    print(f"Software environment: {ENVIRONMENT_PATH}")
 
     print("\nModel SHA-256:")
     print(model_hash)

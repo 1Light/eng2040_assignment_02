@@ -1,0 +1,17 @@
+{
+    "python_version": "3.11.15",
+    "operating_system": "Darwin",
+    "operating_system_version": "25.6.0",
+    "machine_architecture": "arm64",
+    "python_implementation": "CPython",
+    "inference_device": "cpu",
+    "dependencies": {
+        "torch": "2.11.0",
+        "numpy": "2.4.6",
+        "pandas": "3.1.1",
+        "pyarrow": "26.0.1",
+        "fastapi": "0.165.0",
+        "pydantic": "2.14.4",
+        "uvicorn": "0.55.0"
+    }
+}
